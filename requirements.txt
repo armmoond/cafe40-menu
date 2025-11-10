@@ -1,0 +1,11 @@
+Django>=5.2,<6.0
+dj-database-url
+psycopg2-binary
+pillow
+qrcode[pil]
+djangorestframework
+drf-spectacular
+djangorestframework-simplejwt
+python-dotenv
+gunicorn
+sentry-sdk[django]

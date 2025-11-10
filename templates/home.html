@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>40 CAFE</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --green-dark: #063d2b;
+        --green-mid: #0f5c3d;
+        --black: #050505;
+        --white: #fefefe;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: "Vazirmatn", "Tahoma", sans-serif;
+      }
+      body {
+        min-height: 100vh;
+        background: radial-gradient(circle at top left, var(--green-dark) 0%, var(--black) 70%);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3.5rem 1.5rem;
+      }
+      .card {
+        width: min(720px, 100%);
+        background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 28px;
+        padding: 3.25rem 3rem;
+        display: grid;
+        gap: 2rem;
+        text-align: center;
+        box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
+      }
+      h1 {
+        display: inline-flex;
+        gap: 0.75rem;
+        align-items: baseline;
+        justify-content: center;
+        font-size: clamp(2.4rem, 5vw, 3.4rem);
+        letter-spacing: 0.35em;
+        text-transform: uppercase;
+      }
+      .label {
+        font-size: clamp(1.1rem, 3vw, 1.35rem);
+        letter-spacing: 0.55em;
+        opacity: 0.85;
+      }
+      p {
+        color: rgba(255, 255, 255, 0.82);
+        line-height: 2;
+        font-size: 1.05rem;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem;
+        justify-content: center;
+      }
+      .btn {
+        padding: 0.9rem 2.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        text-decoration: none;
+        color: var(--white);
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        background: rgba(255, 255, 255, 0.08);
+        transition: transform 0.2s ease, background 0.2s ease;
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .links {
+        display: grid;
+        gap: 0.65rem;
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .links code {
+        background: rgba(255, 255, 255, 0.12);
+        color: var(--white);
+        padding: 0.25rem 0.7rem;
+        border-radius: 10px;
+        font-size: 0.92rem;
+      }
+      @media (max-width: 560px) {
+        .card {
+          padding: 2.5rem 1.75rem;
+        }
+        h1 {
+          letter-spacing: 0.25em;
+        }
+        .actions {
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1><span>40</span><span class="label">CAFE</span></h1>
+      <p>
+        نسخهٔ آنلاین منوی کافه 40. برای مرور منو، بررسی API یا استفاده از QR می‌توانید لینک‌های زیر را دنبال کنید.
+      </p>
+      <div class="actions">
+        <a class="btn" href="/frontend/index.html">منوی تعاملی</a>
+        <a class="btn" href="/api/menu-items/">API منو</a>
+        <a class="btn" href="/api/docs/swagger/">مستندات Swagger</a>
+      </div>
+      <section class="links">
+        <div>ورود مدیران: <code>/secure-admin/</code></div>
+        <div>گرفتن توکن JWT: <code>/api/token/</code></div>
+        <div>مستندات کامل: <code>/api/docs/redoc/</code></div>
+      </section>
+    </main>
+  </body>
+</html>

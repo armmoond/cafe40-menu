@@ -1,0 +1,109 @@
+{
+  "info": {
+    "name": "Cafe Menu API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Integration scenarios for the Cafe Menu backend."
+  },
+  "item": [
+    {
+      "name": "Obtain JWT token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"{{username}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/token/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "token", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List menu items",
+      "request": {
+        "method": "GET",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/menu-items/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "menu-items", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Create menu item",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{access_token}}"}
+        ],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {"key": "name", "value": "Iced Latte"},
+            {"key": "category", "value": "{{category_id}}"},
+            {"key": "base_price", "value": "5.50"},
+            {"key": "description", "value": "Espresso with cold milk"},
+            {"key": "is_available", "value": "true"}
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/menu-items/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "menu-items", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update site settings",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{access_token}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cafe_name\": \"Cafe 40\",\n  \"primary_menu_url\": \"https://example.com/menu\",\n  \"announcement\": \"Happy hours 4-6pm\",\n  \"is_accepting_orders\": true\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/site-settings/",
+          "host": ["{{base_url}}"],
+          "path": ["api", "site-settings", ""]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Fetch QR code",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/api/qr/menu/?url=https://example.com/menu",
+          "host": ["{{base_url}}"],
+          "path": ["api", "qr", "menu", ""],
+          "query": [{"key": "url", "value": "https://example.com/menu"}]
+        }
+      },
+      "response": []
+    }
+  ],
+  "event": [],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000"},
+    {"key": "username", "value": "admin"},
+    {"key": "password", "value": "adminpass"},
+    {"key": "access_token", "value": ""},
+    {"key": "category_id", "value": "1"}
+  ]
+}

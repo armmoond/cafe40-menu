@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://menu.cafe40.com/sitemap.xml
+
+# Generated for Cafe 40 menu PWA

@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-charcoal text-pearl antialiased;
+    font-family: "Inter", "Montserrat", ui-sans-serif, system-ui, -apple-system,
+      BlinkMacSystemFont, "Segoe UI", sans-serif;
+  }
+
+  .bg-cream {
+    @apply bg-pearl;
+  }
+
+  .bg-lux-panel {
+    @apply bg-[#131614];
+  }
+
+  .text-coffee {
+    @apply text-pearl;
+  }
+}
+
+@layer components {
+  .btn-coffee {
+    @apply inline-flex items-center justify-center rounded-full bg-rolex-green px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-rolex-green-dark hover:shadow-lg hover:shadow-rolex-green/40;
+  }
+
+  .btn-outline-coffee {
+    @apply inline-flex items-center justify-center rounded-full border border-lux-gold px-6 py-3 text-sm font-semibold text-lux-gold transition-all hover:bg-lux-gold hover:text-charcoal;
+  }
+
+  .form-select {
+    @apply rounded-full border border-[#2d2f2e] bg-[#181b19] px-4 py-2 text-sm text-pearl focus:border-lux-gold focus:outline-none;
+  }
+
+  .form-control {
+    @apply rounded-full border border-[#2d2f2e] bg-[#181b19] px-4 py-2 text-sm text-pearl focus:border-lux-gold focus:outline-none;
+  }
+
+  .badge-tag {
+    @apply rounded-full bg-rolex-green/20 px-3 py-1 text-xs font-medium text-lux-gold;
+  }
+
+  .alert {
+    @apply rounded-2xl border px-4 py-3 text-sm bg-[#121414] text-pearl;
+  }
+
+  .alert-info {
+    @apply border-rolex-green bg-rolex-green/20 text-lux-gold;
+  }
+
+  .alert-warning {
+    @apply border-lux-gold bg-lux-gold/10 text-lux-gold;
+  }
+
+  .card-elevated {
+    @apply bg-[#161917] border border-[#1f221f] rounded-3xl shadow-lg shadow-black/40 transition-transform duration-200 ease-out hover:-translate-y-1 hover:shadow-2xl;
+  }
+
+  .divider-lux {
+    @apply h-px bg-gradient-to-r from-transparent via-lux-gold/60 to-transparent;
+  }
+}

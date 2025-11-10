@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Generated for Cafe 40 menu PWA
